@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" class="sch" viewBox="0 0 760 300" role="img" aria-label="Organisation de l'équipe"><style>text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:#8a8a91;font-size:11px}.sch text{fill:#1d1d1f;font-size:13px}.box{fill:#fff;stroke:#e6e6e3;stroke-width:1.5}.boxc{fill:#fff;stroke:#2a78d6;stroke-width:2}.hum{fill:#fff;stroke:#eb6834;stroke-width:2}.fl{stroke:#8a8a91;stroke-width:1.5;fill:none;marker-end:url(#fl)}.fl2{stroke:#8a8a91;stroke-width:1.2;fill:none;stroke-dasharray:4 4}.sch .sub{fill:#8a8a91;font-size:11px}marker path{fill:#8a8a91}</style><rect width="760" height="300" fill="#ffffff"/>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"></path></marker></defs>
+<rect class="hum" x="20" y="20" width="170" height="54" rx="10"></rect><text x="105" y="44" text-anchor="middle">Miyukini</text><text class="sub" x="105" y="62" text-anchor="middle">cadrage, ≈ 10 interventions</text>
+<rect class="box" x="570" y="20" width="170" height="54" rx="10"></rect><text x="655" y="44" text-anchor="middle">Veille (Alicia)</text><text class="sub" x="655" y="62" text-anchor="middle">relances, renouvellements</text>
+<rect class="boxc" x="295" y="20" width="170" height="54" rx="10"></rect><text x="380" y="44" text-anchor="middle">Chef de projet</text><text class="sub" x="380" y="62" text-anchor="middle">plan, vagues, arbitrages</text>
+<path class="fl2" d="M190 47H295"></path><path class="fl2" d="M570 47H465"></path>
+<g>
+<rect class="box" x="10" y="200" width="138" height="60" rx="10"></rect><text x="79" y="226" text-anchor="middle">Lead dev</text><text class="sub" x="79" y="244" text-anchor="middle">code, intégration</text>
+<rect class="box" x="162" y="200" width="138" height="60" rx="10"></rect><text x="231" y="226" text-anchor="middle">Designer</text><text class="sub" x="231" y="244" text-anchor="middle">DA, sprites (Codex)</text>
+<rect class="box" x="314" y="200" width="138" height="60" rx="10"></rect><text x="383" y="226" text-anchor="middle">Testeur</text><text class="sub" x="383" y="244" text-anchor="middle">recettes, Vitest</text>
+<rect class="box" x="466" y="200" width="138" height="60" rx="10"></rect><text x="535" y="226" text-anchor="middle">Auditeur</text><text class="sub" x="535" y="244" text-anchor="middle">sécurité, poids, a11y</text>
+<rect class="box" x="618" y="200" width="138" height="60" rx="10"></rect><text x="687" y="226" text-anchor="middle">Community manager</text><text class="sub" x="687" y="244" text-anchor="middle">posts, devlog</text>
+</g>
+<path class="fl" d="M380 74V130H79V198"></path><path class="fl" d="M380 130H231V198"></path><path class="fl" d="M380 130V198"></path><path class="fl" d="M380 130H535V198"></path><path class="fl" d="M380 130H687V198"></path>
+<text class="sub" x="392" y="122">tâches et messages (Staff)</text></svg>
