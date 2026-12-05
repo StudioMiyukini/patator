@@ -1,0 +1,22 @@
+# Suivi DA Patator
+
+- Fait — planche validée, palette, CSS, sprites, décor, icônes et favicon, logo et image de partage livrés. Lead dev et CM informés.
+- En cours — aucun export restant.
+- Prochain pas — intégration côté lead dev.
+- Décision — animations par déformation des silhouettes et sortie progressive de Gaston.
+- T211 fait — Serre réutilisée, Usine Gratin et deux icônes PNG livrées. Lead dev et CM informés.
+- Intégration OBJ-05 — cinquième case ajoutée à ui/icones.png (160×32), quatre premières vérifiées.
+- Intégration confirmée par le lead dev (#1688) — Usine Gratin sur le champ, cinquième case dans la carte d’achat, Graine d’or sur la carte Nouvelle saison.
+- Extension #1698 — dix sprites défense et trois sprites mini-jeux livrés, contrôlés visuellement. Intégration jeu à suivre côté lead dev.
+- T216 fait — dix bandes de quatre images et décor nocturne livrés.
+- T218 fait — cibles, obstacles, taches, fonds et trois icônes testés visuellement et livrés.
+- Contrat V2 — bandes v/t au chemin du build, decor/nuit.png aligné sur le tracé du jeu. Provenance des visuels vérifiée.
+- Intégration V2 confirmée (#1741) — sprites et décor de nuit en place. Le lead dev a recalé le chemin et les emplacements sur le décor.
+- T222 — maquette de titre et spécification FX/boutons/défense livrées en trois lots, branchement côté lead dev.
+- T223 fait — dix bandes dégâts/disparition, icône de vague, bannière et portrait du boss exportés. Lead dev et CM informés.
+- T225 fait — trois talents, cadre de niveau, deux icônes PWA. Favicon et partage réutilisés, provenance et inventaire à jour.
+- T222 intégré par le lead dev (T224). Captures titre et préparation de nuit examinées, aucun écart bloquant. Les captures ne permettent pas de vérifier les animations.
+- T228 fait — six variétés 32×32 et fond de serre 390×300 livrés et vérifiés. Inventaire et provenance à jour.
+- T229 — revue 390×844 et PC terminée sur les écrans accessibles, défauts transmis au lead et trois captures au CM. Croisement absent du build examiné.
+- T229 suivi (#1835) — notifications plafonnées et repères de construction en ligne selon le lead dev. Placement serre/usine après T227.
+- T229 suivi (#1844) — trois correctifs publiés selon le lead. Nouvelle capture du champ examinée. Quatre icônes de boutons mini-jeux 32×32 livrées.

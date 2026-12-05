@@ -1,0 +1,110 @@
+import { describe, expect, it } from 'vitest';
+import { TERROIR, TER_IDS } from '../donnees/vague5';
+import { SUCCES } from '../donnees/contenu';
+import { appliquerNuit, etatInitial, fonderTerroir, grainesGagnables, nouvelleSaison, ppsBase, puissanceClic, verifierSucces } from './economie';
+import { acheterTer, coutTer, departTerroir, pointsGagnables, terroirVisible } from './terroir';
+import { deserialiser, serialiser } from './sauvegarde';
+
+const riche = () => {
+  const e = etatInitial(0);
+  e.graines = 400;
+  e.voie = 'VOI-02'; e.voies['VOI-02'] = 3;
+  e.objets['OBJ-01'] = 20; e.patates = 1e9; e.cumul = 4e9;
+  e.varietes = ['soleil']; e.nuits = 4;
+  return e;
+};
+
+describe('T280 Terroir (GDD §26.3)', () => {
+  it('visible dès 50 graines, fondable dès 100 ; points = ⌊√(graines/25)⌋', () => {
+    const e = etatInitial(0);
+    e.graines = 49;
+    expect(terroirVisible(e)).toBe(false);
+    e.graines = 99;
+    expect(terroirVisible(e)).toBe(true);
+    expect(pointsGagnables(e)).toBe(0);
+    expect(fonderTerroir(e)).toBe(0);
+    e.graines = TERROIR.seuil;
+    expect(pointsGagnables(e)).toBe(2);
+    e.graines = 400;
+    expect(pointsGagnables(e)).toBe(4);
+  });
+  it('fonder : graines, voies et saison remises à zéro ; le reste est gardé ; +10 % de production par terroir', () => {
+    const e = riche();
+    expect(fonderTerroir(e)).toBe(4);
+    expect(e).toMatchObject({ graines: 0, voie: null, terroirs: 1, pointsTerroir: 4, patates: 0, cumul: 0 });
+    expect(e.voies['VOI-02']).toBe(0);
+    expect(e.objets['OBJ-01']).toBe(0);
+    expect(e.varietes).toEqual(['soleil']);
+    expect(e.nuits).toBe(4);
+    e.objets['OBJ-01'] = 10;
+    const p1 = ppsBase(e);
+    e.terroirs = 0;
+    expect(p1 / ppsBase(e)).toBeCloseTo(1.1);
+  });
+  it('bonus : coût = niveau suivant, max 3 ; effets production, graines, clic, départ', () => {
+    const e = etatInitial(0);
+    e.pointsTerroir = 6;
+    expect(coutTer(e, 'TER-01')).toBe(1);
+    expect(acheterTer(e, 'TER-01')).toBe(true);
+    expect(acheterTer(e, 'TER-01')).toBe(true);
+    expect(acheterTer(e, 'TER-01')).toBe(true);
+    expect(coutTer(e, 'TER-01')).toBeNull();
+    expect(acheterTer(e, 'TER-01')).toBe(false);
+    expect(e.pointsTerroir).toBe(0);
+    e.objets['OBJ-01'] = 10;
+    const p = ppsBase(e);
+    e.terroir['TER-01'] = 0;
+    expect(p / ppsBase(e)).toBeCloseTo(2.5);
+    e.cumul = 1e8;
+    const g = grainesGagnables(e);
+    e.terroir['TER-02'] = 2;
+    expect(grainesGagnables(e)).toBe(Math.floor(10 * 2));
+    expect(g).toBe(10);
+    const c = puissanceClic(e);
+    e.terroir['TER-03'] = 1;
+    expect(puissanceClic(e) / c).toBeCloseTo(2);
+    e.terroir['TER-05'] = 1;
+    expect(departTerroir(e)).toBe(1e4);
+    e.cumul = 4e6;
+    nouvelleSaison(e);
+    expect(e.patates).toBe(1e4);
+  });
+  it('TER-04 : butin de nuit +25 % par niveau', () => {
+    const e = etatInitial(0);
+    const b = { victoire: false, vol: 0, gain: 100, graines: 0 };
+    appliquerNuit(e, b, () => 0.99);
+    const p0 = e.patates;
+    e.terroir['TER-04'] = 2;
+    appliquerNuit(e, b, () => 0.99);
+    expect(e.patates - p0).toBeCloseTo(p0 * 1.5);
+  });
+  it('succès SUC-37..40 liés au terroir', () => {
+    const ids = SUCCES.map((s) => s.id);
+    for (const id of ['SUC-37', 'SUC-38', 'SUC-39', 'SUC-40']) expect(ids).toContain(id);
+    const e = riche();
+    fonderTerroir(e);
+    expect(verifierSucces(e)).toContain('SUC-37');
+    for (const id of TER_IDS) e.terroir[id] = 3;
+    e.terroirs = 10;
+    const v = verifierSucces(e);
+    for (const id of ['SUC-38', 'SUC-39', 'SUC-40']) expect(v).toContain(id);
+  });
+  it('sauvegarde : bornée, niveaux 0..3, ancienne sauvegarde = aucun terroir', () => {
+    const e = riche();
+    fonderTerroir(e);
+    acheterTer(e, 'TER-02');
+    const f = deserialiser(serialiser(e), 0);
+    expect(f).toMatchObject({ terroirs: 1, pointsTerroir: 3 });
+    expect(f.terroir['TER-02']).toBe(1);
+    const t = JSON.parse(serialiser(e));
+    t.terroir = { 'TER-01': 99, 'TER-02': -4, 'TER-09': 2 };
+    t.pointsTerroir = 'x';
+    const g = deserialiser(JSON.stringify(t), 0);
+    expect(g.terroir).toEqual({ 'TER-01': 3, 'TER-02': 0, 'TER-03': 0, 'TER-04': 0, 'TER-05': 0 });
+    expect(g.pointsTerroir).toBe(0);
+    delete t.terroir; delete t.terroirs; delete t.pointsTerroir;
+    const h = deserialiser(JSON.stringify(t), 0);
+    expect(h).toMatchObject({ terroirs: 0, pointsTerroir: 0 });
+    expect(etatInitial(0).terroirs).toBe(0);
+  });
+});

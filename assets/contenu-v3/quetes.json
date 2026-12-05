@@ -1,0 +1,407 @@
+[
+  {
+    "id": "QUE-01",
+    "fr": {
+      "objectif": "Récolter 100 fois à la main",
+      "demande": [
+        "Avant tout, il faut des mains calleuses.",
+        "Récolte 100 patates à la main, une par une !"
+      ],
+      "merci": "Voilà de vraies mains de fermier. Tiens, pour ta peine."
+    },
+    "en": {
+      "objectif": "Harvest 100 times by hand",
+      "demande": [
+        "First things first: you need calloused hands.",
+        "Harvest 100 potatoes by hand, one by one!"
+      ],
+      "merci": "Real farmer’s hands. Here, for your trouble."
+    },
+    "condition": {
+      "pnj": "rosalie",
+      "mesure": "clics",
+      "cible": 100
+    },
+    "recompense": {
+      "secondesPPS": 60
+    }
+  },
+  {
+    "id": "QUE-02",
+    "fr": {
+      "objectif": "Posséder 10 arrosoirs",
+      "demande": [
+        "Un potager sans eau, c’est un désert.",
+        "Installe 10 arrosoirs et je t’offre un chapeau."
+      ],
+      "merci": "Ça ruisselle de partout ! Ce chapeau te protégera."
+    },
+    "en": {
+      "objectif": "Own 10 watering cans",
+      "demande": [
+        "A garden without water is a desert.",
+        "Set up 10 watering cans and I’ll give you a hat."
+      ],
+      "merci": "Water everywhere! This hat will keep you safe."
+    },
+    "condition": {
+      "pnj": "rosalie",
+      "mesure": "OBJ-01",
+      "cible": 10
+    },
+    "recompense": {
+      "eqp": "EQP-01"
+    }
+  },
+  {
+    "id": "QUE-03",
+    "fr": {
+      "objectif": "Embaucher 5 Tonton Râteau",
+      "demande": [
+        "Tout seul, tu n’y arriveras pas.",
+        "Embauche 5 Tonton Râteau, ils adorent ratisser."
+      ],
+      "merci": "Quelle équipe ! Prends ces patates, tu les mérites."
+    },
+    "en": {
+      "objectif": "Hire 5 Uncle Rakes",
+      "demande": [
+        "You can’t do it all alone.",
+        "Hire 5 Uncle Rakes, they love raking."
+      ],
+      "merci": "What a crew! Take these potatoes, you earned them."
+    },
+    "condition": {
+      "pnj": "rosalie",
+      "mesure": "OBJ-02",
+      "cible": 5
+    },
+    "recompense": {
+      "secondesPPS": 120
+    }
+  },
+  {
+    "id": "QUE-04",
+    "fr": {
+      "objectif": "Gagner une nuit",
+      "demande": [
+        "La nuit, la vermine rôde autour de la réserve.",
+        "Repousse-la une fois, et je te donne mes bottes."
+      ],
+      "merci": "Tu as tenu bon ! Ces bottes ne craignent pas la boue."
+    },
+    "en": {
+      "objectif": "Win a night",
+      "demande": [
+        "At night, vermin prowl around the storehouse.",
+        "Drive them off once and my boots are yours."
+      ],
+      "merci": "You held on! These boots don’t fear the mud."
+    },
+    "condition": {
+      "pnj": "rosalie",
+      "mesure": "nuits",
+      "cible": 1
+    },
+    "recompense": {
+      "eqp": "EQP-02"
+    }
+  },
+  {
+    "id": "QUE-05",
+    "fr": {
+      "objectif": "Gagner 1 million de patates en tout",
+      "demande": [
+        "Un million de patates… J’en rêve depuis l’enfance.",
+        "Tu crois que tu pourrais ?"
+      ],
+      "merci": "Un million ! Voici une graine d’or, garde-la bien."
+    },
+    "en": {
+      "objectif": "Earn 1 million potatoes in total",
+      "demande": [
+        "A million potatoes… I’ve dreamt of it since I was little.",
+        "Think you could?"
+      ],
+      "merci": "A million! Here’s a golden seed, keep it safe."
+    },
+    "condition": {
+      "pnj": "rosalie",
+      "mesure": "cumul",
+      "cible": 1000000
+    },
+    "recompense": {
+      "graines": 1
+    }
+  },
+  {
+    "id": "QUE-06",
+    "fr": {
+      "objectif": "Gagner 5 nuits",
+      "demande": [
+        "Le Mildiou-roi s’est réveillé, je l’ai vu au bois.",
+        "Gagne 5 nuits et ce chapeau royal est à toi."
+      ],
+      "merci": "Le roi a plié ! Porte ce chapeau, héros du potager."
+    },
+    "en": {
+      "objectif": "Win 5 nights",
+      "demande": [
+        "The Blight King is awake, I saw him in the woods.",
+        "Win 5 nights and this royal hat is yours."
+      ],
+      "merci": "The king bowed! Wear this hat, garden hero."
+    },
+    "condition": {
+      "pnj": "rosalie",
+      "mesure": "nuits",
+      "cible": 5
+    },
+    "recompense": {
+      "eqp": "EQP-05"
+    }
+  },
+  {
+    "id": "QUE-07",
+    "fr": {
+      "objectif": "Jouer une partie au marché",
+      "demande": [
+        "Une enchère, ça ne se refuse pas !",
+        "Viens estimer quelques lots au marché."
+      ],
+      "merci": "Bon coup d’œil ! Voilà ta part du marché."
+    },
+    "en": {
+      "objectif": "Play one market game",
+      "demande": [
+        "An auction is not to be missed!",
+        "Come and estimate a few lots at the market."
+      ],
+      "merci": "Sharp eye! Here’s your share of the market."
+    },
+    "condition": {
+      "pnj": "bartholome",
+      "mesure": "marches",
+      "cible": 1
+    },
+    "recompense": {
+      "secondesPPS": 90
+    }
+  },
+  {
+    "id": "QUE-08",
+    "fr": {
+      "objectif": "Découvrir 3 variétés",
+      "demande": [
+        "Mes clients veulent de la nouveauté.",
+        "Croise des variétés : trois inédites me suffiront."
+      ],
+      "merci": "Superbes ! Ce sac te servira à porter tes trouvailles."
+    },
+    "en": {
+      "objectif": "Discover 3 varieties",
+      "demande": [
+        "My customers want something new.",
+        "Crossbreed varieties: three new ones will do."
+      ],
+      "merci": "Superb! This bag will carry your finds."
+    },
+    "condition": {
+      "pnj": "bartholome",
+      "mesure": "varietes",
+      "cible": 3
+    },
+    "recompense": {
+      "eqp": "EQP-04"
+    }
+  },
+  {
+    "id": "QUE-09",
+    "fr": {
+      "objectif": "Jouer 10 parties au marché",
+      "demande": [
+        "Le marché, c’est une affaire d’habitude.",
+        "Reviens dix fois et je t’offre une écharpe."
+      ],
+      "merci": "Un vrai marchand ! L’écharpe te va à ravir."
+    },
+    "en": {
+      "objectif": "Play 10 market games",
+      "demande": [
+        "The market is all about habit.",
+        "Come back ten times and I’ll give you a scarf."
+      ],
+      "merci": "A true merchant! The scarf suits you."
+    },
+    "condition": {
+      "pnj": "bartholome",
+      "mesure": "marches",
+      "cible": 10
+    },
+    "recompense": {
+      "eqp": "EQP-03"
+    }
+  },
+  {
+    "id": "QUE-10",
+    "fr": {
+      "objectif": "Découvrir 8 variétés",
+      "demande": [
+        "Huit variétés, et mon étal sera le plus beau.",
+        "Je te donnerai mon plus beau sac, promis."
+      ],
+      "merci": "Mon étal brille ! Voici le sac du maître marchand."
+    },
+    "en": {
+      "objectif": "Discover 8 varieties",
+      "demande": [
+        "Eight varieties, and my stall will be the finest.",
+        "I’ll give you my best bag, I promise."
+      ],
+      "merci": "My stall shines! Here is the master merchant’s bag."
+    },
+    "condition": {
+      "pnj": "bartholome",
+      "mesure": "varietes",
+      "cible": 8
+    },
+    "recompense": {
+      "eqp": "EQP-08"
+    }
+  },
+  {
+    "id": "QUE-11",
+    "fr": {
+      "objectif": "Acheter un Tracteur-Pomme",
+      "demande": [
+        "Hmm… Les machines changent les champs.",
+        "Montre-moi un Tracteur-Pomme, et nous parlerons."
+      ],
+      "merci": "Il ronronne bien. Voici de quoi l’entretenir."
+    },
+    "en": {
+      "objectif": "Buy an Apple Tractor",
+      "demande": [
+        "Hmm… Machines change the fields.",
+        "Show me an Apple Tractor, then we’ll talk."
+      ],
+      "merci": "It purrs nicely. Here’s something for its upkeep."
+    },
+    "condition": {
+      "pnj": "vieux-tubercule",
+      "mesure": "OBJ-03",
+      "cible": 1
+    },
+    "recompense": {
+      "secondesPPS": 120
+    }
+  },
+  {
+    "id": "QUE-12",
+    "fr": {
+      "objectif": "Faire une nouvelle saison",
+      "demande": [
+        "Tout repousse après l’hiver, jeune pousse.",
+        "Replante tout une fois. Tu verras."
+      ],
+      "merci": "Tu as compris le cycle. Cette graine d’or est pour toi."
+    },
+    "en": {
+      "objectif": "Start a new season",
+      "demande": [
+        "Everything grows back after winter, young sprout.",
+        "Replant it all once. You’ll see."
+      ],
+      "merci": "You understand the cycle. This golden seed is yours."
+    },
+    "condition": {
+      "pnj": "vieux-tubercule",
+      "mesure": "saisons",
+      "cible": 1
+    },
+    "recompense": {
+      "graines": 1
+    }
+  },
+  {
+    "id": "QUE-13",
+    "fr": {
+      "objectif": "Atteindre le niveau 10 de fermier",
+      "demande": [
+        "La sagesse vient avec l’expérience.",
+        "Atteins le niveau 10, et je te confierai mes bottes."
+      ],
+      "merci": "Des bottes de sage. Elles connaissent le chemin."
+    },
+    "en": {
+      "objectif": "Reach farmer level 10",
+      "demande": [
+        "Wisdom comes with experience.",
+        "Reach level 10 and I’ll trust you with my boots."
+      ],
+      "merci": "A sage’s boots. They know the way."
+    },
+    "condition": {
+      "pnj": "vieux-tubercule",
+      "mesure": "niveau",
+      "cible": 10
+    },
+    "recompense": {
+      "eqp": "EQP-06"
+    }
+  },
+  {
+    "id": "QUE-14",
+    "fr": {
+      "objectif": "Découvrir les 12 variétés",
+      "demande": [
+        "Douze variétés dorment dans la terre.",
+        "Réveille-les toutes."
+      ],
+      "merci": "Toutes ! Ces deux graines d’or ont attendu ce jour."
+    },
+    "en": {
+      "objectif": "Discover all 12 varieties",
+      "demande": [
+        "Twelve varieties sleep in the soil.",
+        "Wake them all."
+      ],
+      "merci": "All of them! These two golden seeds waited for today."
+    },
+    "condition": {
+      "pnj": "vieux-tubercule",
+      "mesure": "varietes",
+      "cible": 12
+    },
+    "recompense": {
+      "graines": 2
+    }
+  },
+  {
+    "id": "QUE-15",
+    "fr": {
+      "objectif": "Faire 3 nouvelles saisons",
+      "demande": [
+        "Trois saisons, trois vies de potager.",
+        "Ensuite, tu seras prêt pour mon écharpe."
+      ],
+      "merci": "Te voilà sage à ton tour. Porte-la avec fierté."
+    },
+    "en": {
+      "objectif": "Play 3 new seasons",
+      "demande": [
+        "Three seasons, three garden lives.",
+        "Then you’ll be ready for my scarf."
+      ],
+      "merci": "Now you are wise in turn. Wear it with pride."
+    },
+    "condition": {
+      "pnj": "vieux-tubercule",
+      "mesure": "saisons",
+      "cible": 3
+    },
+    "recompense": {
+      "eqp": "EQP-07"
+    }
+  }
+]

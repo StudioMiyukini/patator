@@ -1,0 +1,43 @@
+const { chromium } = require('playwright');
+const url = process.argv[2]; const R = [];
+const ok = (n, c, d = '') => R.push((c ? 'OK ' : 'KO ') + n + (d ? ' — ' + d : ''));
+const VUS = ['planter','eclair','mildiou','croisement','nuit','rpg','synergies','defis','puree','voies','maitrises','marche'];
+const base = (o) => Object.assign({ v: 1, t: Date.now() + 600000, temps: 10, patates: 1e6, cumul: 1e7, clics: 20, objets: { 'OBJ-01': 12, 'OBJ-02': 8, 'OBJ-03': 4 }, tuto: 9, vus: VUS }, o);
+(async () => {
+  const nav = await chromium.launch(); const err = [];
+  async function ouvrir(save, vp) {
+    const ctx = await nav.newContext({ viewport: vp || { width: 390, height: 844 } }); const p = await ctx.newPage();
+    p.on('pageerror', (x) => err.push(String(x)));
+    await p.addInitScript((s) => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('patator.save.v1', JSON.stringify(s)); } }, save);
+    await p.goto(url); await p.locator('#btn-jouer').click(); await p.waitForTimeout(500);
+    await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+    p.lire = () => p.evaluate(() => { window.dispatchEvent(new Event('pagehide')); return JSON.parse(localStorage.getItem('patator.save.v1')); });
+    p.stats = async () => { await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close())); await p.click('#btn-reglages'); await p.click('#r-stats'); await p.waitForTimeout(400);
+      return p.evaluate(() => ({ encre: ['#stats-courbe', '#stats-prestiges'].map((s) => { const c = document.querySelector(s); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; }), resume: document.querySelector('#stats-resume').textContent, deborde: document.documentElement.scrollWidth > innerWidth, dlgL: document.querySelector('#dlg-stats').getBoundingClientRect().right <= innerWidth + 1 })); };
+    return p;
+  }
+  let p = await ouvrir(base({}));
+  let st = await p.stats(); ok('historique vide : message « pas assez de données »', /Pas encore assez/.test(await p.textContent('#dlg-stats')) || st.encre[0] < 3000, JSON.stringify(st.encre));
+  await p.waitForTimeout(135000);
+  let s = await p.lire(); ok('après ~2 min : ≥ 2 points d’historique', (s.histo || []).length >= 2, 'n=' + (s.histo || []).length);
+  st = await p.stats(); ok('courbe tracée après 2 min', st.encre[0] > 500, JSON.stringify(st.encre));
+  await p.context().close();
+  const histo = Array.from({ length: 240 }, (_, i) => ({ t: i * 60, p: Math.round(10 * Math.exp(i / 30)) }));
+  p = await ouvrir(base({ temps: 14400, histo, histoPrestiges: [] }));
+  const av = (await p.stats()).encre[1];
+  await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+  await p.click('[data-onglet="ameliorations"]'); await p.locator('button[data-action="saison"]').click({ force: true }); await p.waitForTimeout(400);
+  if (await p.locator('#voie-choix button').count()) { await p.click('#voie-choix button'); await p.click('#confirmer-oui', { timeout: 2000 }).catch(() => {}); } await p.waitForTimeout(600);
+  s = await p.lire(); ok('prestige : 1 entrée histoPrestiges', (s.histoPrestiges || []).length === 1 && s.histoPrestiges[0].g > 0, JSON.stringify(s.histoPrestiges));
+  st = await p.stats(); ok('barre de prestige dessinée', st.encre[1] > av, `${av} → ${st.encre[1]}`);
+  await p.context().close();
+  const sv = base({ temps: 14400, histo, histoPrestiges: [{ t: 3000, g: 3 }, { t: 6000, g: 7 }] });
+  p = await ouvrir(sv); await p.click('#btn-reglages'); await p.check('#r-contraste'); st = await p.stats(); ok('haut contraste : graphes tracés', st.encre[0] > 500 && st.encre[1] > 500, JSON.stringify(st.encre));
+  await p.click('#btn-reglages').catch(() => {}); await p.selectOption('#r-langue', 'en').catch(() => {}); st = await p.stats();
+  ok('anglais : résumé en anglais', /Production|prestige/i.test(st.resume) && !/Production : /.test(st.resume), st.resume); await p.context().close();
+  p = await ouvrir(base({ histo: [{ t: 'x', p: -5 }, { t: 100, p: 1e300 }, null], histoPrestiges: 'zz' }), { width: 1366, height: 768 }); st = await p.stats(); ok('sauvegarde aberrante : pas de plantage, pas de débord PC', !st.deborde);
+  await p.context().close();
+  p = await ouvrir(sv); st = await p.stats(); ok('mobile : pas de débord horizontal', !st.deborde && st.dlgL); await p.context().close();
+  ok('aucune erreur JS', err.length === 0, err.join('|'));
+  console.log(R.join('\n')); await nav.close();
+})();

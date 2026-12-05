@@ -1,0 +1,146 @@
+[
+  {
+    "id": "EQP-01",
+    "fr": {
+      "nom": "Chapeau de paille",
+      "description": "Un large bord protège du soleil."
+    },
+    "en": {
+      "nom": "Straw Hat",
+      "description": "A wide brim keeps the sun off."
+    },
+    "condition": {
+      "quete": "QUE-02"
+    },
+    "recompense": {
+      "icone": "ui/equipement/chapeau-commun.png",
+      "calque": "sprites/equipement/chapeau-commun.png"
+    }
+  },
+  {
+    "id": "EQP-02",
+    "fr": {
+      "nom": "Bottes de boue",
+      "description": "Des bottes brunes pour les rangs détrempés."
+    },
+    "en": {
+      "nom": "Mud Boots",
+      "description": "Brown boots for soggy rows."
+    },
+    "condition": {
+      "quete": "QUE-04"
+    },
+    "recompense": {
+      "icone": "ui/equipement/bottes-commun.png",
+      "calque": "sprites/equipement/bottes-commun.png"
+    }
+  },
+  {
+    "id": "EQP-03",
+    "fr": {
+      "nom": "Écharpe rouge",
+      "description": "Un tricot rouge pour les soirs frais."
+    },
+    "en": {
+      "nom": "Red Scarf",
+      "description": "A red knit for chilly evenings."
+    },
+    "condition": {
+      "quete": "QUE-09"
+    },
+    "recompense": {
+      "icone": "ui/equipement/echarpe-commun.png",
+      "calque": "sprites/equipement/echarpe-commun.png"
+    }
+  },
+  {
+    "id": "EQP-04",
+    "fr": {
+      "nom": "Sac de toile",
+      "description": "Un sac crème à boucle de cuivre."
+    },
+    "en": {
+      "nom": "Canvas Pack",
+      "description": "A cream canvas pack with a copper buckle."
+    },
+    "condition": {
+      "quete": "QUE-08"
+    },
+    "recompense": {
+      "icone": "ui/equipement/sac-commun.png",
+      "calque": "sprites/equipement/sac-commun.png"
+    }
+  },
+  {
+    "id": "EQP-05",
+    "fr": {
+      "nom": "Chapeau du grand champ",
+      "description": "Un feutre vert bordé d’or."
+    },
+    "en": {
+      "nom": "Big Field Hat",
+      "description": "Green felt with gold trim."
+    },
+    "condition": {
+      "quete": "QUE-06"
+    },
+    "recompense": {
+      "icone": "ui/equipement/chapeau-rare.png",
+      "calque": "sprites/equipement/chapeau-rare.png"
+    }
+  },
+  {
+    "id": "EQP-06",
+    "fr": {
+      "nom": "Bottes de veille",
+      "description": "Des bottes violettes aux boucles de laiton."
+    },
+    "en": {
+      "nom": "Night Watch Boots",
+      "description": "Purple boots with brass buckles."
+    },
+    "condition": {
+      "quete": "QUE-13"
+    },
+    "recompense": {
+      "icone": "ui/equipement/bottes-rare.png",
+      "calque": "sprites/equipement/bottes-rare.png"
+    }
+  },
+  {
+    "id": "EQP-07",
+    "fr": {
+      "nom": "Écharpe des veilleurs",
+      "description": "Un tricot bleu roi liseré d’or."
+    },
+    "en": {
+      "nom": "Watchkeeper’s Scarf",
+      "description": "Royal blue knit edged in gold."
+    },
+    "condition": {
+      "quete": "QUE-15"
+    },
+    "recompense": {
+      "icone": "ui/equipement/echarpe-rare.png",
+      "calque": "sprites/equipement/echarpe-rare.png"
+    }
+  },
+  {
+    "id": "EQP-08",
+    "fr": {
+      "nom": "Sac de l’Étoile",
+      "description": "Un sac bleu-vert fermé par une étoile."
+    },
+    "en": {
+      "nom": "Star Pack",
+      "description": "A teal pack with a star clasp."
+    },
+    "condition": {
+      "quete": "QUE-10"
+    },
+    "recompense": {
+      "icone": "ui/equipement/sac-rare.png",
+      "calque": "sprites/equipement/sac-rare.png"
+    }
+  }
+]

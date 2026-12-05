@@ -1,0 +1,2 @@
+Copie figée de MGE (lecture seule) /home/miyukini/MGE/src, commit 327d017 (2026-12-02), faite le 2026-12-04 07:35 par patate-lead (MG-3).
+Modules : engine/*, game/{quest,gear,equip-craft,kustom}, core.ts, docs/MOTEUR.md. Ne pas modifier ici ; adapter dans src/.

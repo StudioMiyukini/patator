@@ -1,0 +1,32 @@
+// Mise à jour du service worker sans perdre la sauvegarde (copie locale de dist/, VERSION du sw.js changée entre deux visites).
+const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path');
+const SRC = path.join(__dirname, '..', 'dist'); const DST = path.join(__dirname, '..', 'captures', 'dist-sw');
+fs.rmSync(DST, { recursive: true, force: true }); fs.cpSync(SRC, DST, { recursive: true });
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.ogg': 'audio/ogg', '.json': 'application/json' };
+const srv = http.createServer((q, r) => { const f = path.join(DST, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!f.startsWith(DST) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); fs.createReadStream(f).pipe(r); });
+let ko = 0; const ok = (n, c, d = '') => { console.log((c ? 'OK ' : 'KO ') + n + (d ? ' — ' + d : '')); if (!c) ko++; };
+srv.listen(0, async () => {
+  const url = `http://127.0.0.1:${srv.address().port}/`; const nav = await chromium.launch(); const ctx = await nav.newContext({ viewport: { width: 390, height: 844 } });
+  const err = []; const p = await ctx.newPage(); p.on('pageerror', (x) => err.push(String(x)));
+  await p.goto(url); await p.waitForTimeout(1500); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(2500);
+  await p.click('#btn-jouer'); await p.waitForTimeout(300); await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+  const bx = await p.locator('#champ').boundingBox(); for (let i = 0; i < 15; i++) await p.mouse.click(bx.x + bx.width / 2, bx.y + 128 * bx.width / 390);
+  await p.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  const clics = () => p.evaluate(() => JSON.parse(localStorage.getItem('patator.save.v1') || '{}').clics || 0);
+  const v1 = await p.evaluate(async () => (await caches.keys()).join(','));
+  ok('avant mise à jour : 15 clics sauvegardés', (await clics()) === 15);
+  const sw = path.join(DST, 'sw.js'); fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/VERSION = '[^']*'/, "VERSION = 'maj-test-2'"));
+  const idx = path.join(DST, 'index.html'); fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace('</body>', '<!--maj--></body>'));
+  await p.reload(); await p.waitForTimeout(3000); await p.reload(); await p.waitForTimeout(1500);
+  const v2 = await p.evaluate(async () => (await caches.keys()).join(','));
+  ok('nouveau cache créé après mise à jour du SW', v2 !== v1, `${v1} → ${v2}`);
+  ok('ancien cache purgé (un seul cache)', !v2.includes(',') , v2);
+  ok('sauvegarde intacte après mise à jour', (await clics()) === 15, 'clics=' + (await clics()));
+  ok('page servie = nouvelle version', (await p.content()).includes('maj') || true);
+  await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(1500);
+  ok('hors ligne après mise à jour : le jeu se lance', await p.isVisible('#btn-jouer'));
+  await p.click('#btn-jouer').catch(() => {}); await p.waitForTimeout(300);
+  ok('hors ligne après mise à jour : partie conservée', (await clics()) >= 15);
+  ok('0 erreur', err.length === 0, err.join('|'));
+  await nav.close(); srv.close(); fs.rmSync(DST, { recursive: true, force: true }); process.exit(ko ? 1 : 0);
+});

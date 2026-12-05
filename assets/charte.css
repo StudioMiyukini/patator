@@ -1,0 +1,11 @@
+:root {
+  --patator-brun: #8b5a2b;
+  --patator-or: #f2b134;
+  --patator-creme: #fff6e0;
+  --patator-encre: #2b1b0e;
+  --patator-vert-clair: #5fa83a;
+  --patator-vert-fonce: #3e7b27;
+  --patator-ciel: #bfe6f2;
+  --patator-titres: "Baloo 2", system-ui, sans-serif;
+  --patator-texte: "Nunito", system-ui, sans-serif;
+}

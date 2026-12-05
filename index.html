@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Patator, un jeu incrémental de patates par Patate-Studio.">
+  <meta name="theme-color" content="#8B5A2B">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="sw-version" content="dev">
+  <link rel="apple-touch-icon" href="./pwa-192.png">
+  <title>Patator</title>
+  <meta property="og:title" content="Patator">
+  <meta property="og:description" content="Patator, un jeu incrémental de patates par Patate-Studio.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://patator.miyukini.org/">
+  <meta property="og:image" content="https://patator.miyukini.org/partage.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <!-- T311 écran de chargement (statique, retiré par main.ts) -->
+  <div id="chargement" class="chargement" role="status" aria-label="Chargement…"><div class="chg-patate"></div><p class="chg-nom">Patator</p><div class="chg-points"><i></i><i></i><i></i></div></div>
+  <!-- ECR-01 Titre -->
+  <section id="ecr-titre" class="ecran">
+    <h1 class="logo"><img id="titre-logo" alt="Patator" hidden><span id="titre-texte" data-t="titre">Patator</span></h1>
+    <div id="titre-vitrine" class="titre-vitrine"><div id="titre-patator" class="titre-patator"></div></div>
+    <p class="accroche" data-t="accroche"></p>
+    <p class="signature" data-t="signature"></p>
+    <div id="titre-alerte" class="titre-alerte" role="alert" hidden><p id="msg-titre"></p><button id="btn-corrompue" class="secondaire" data-t="corrompueTelecharger"></button></div>
+    <button id="btn-jouer" class="gros titre-jouer" data-t="jouer"></button>
+    <section id="accueil" class="accueil-carte" aria-labelledby="accueil-ferme-t" hidden>
+      <h2 id="accueil-ferme-t" data-t="accueilFerme"></h2>
+      <dl id="accueil-resume" class="accueil-resume"></dl>
+      <p id="accueil-defi" class="accueil-defi"></p>
+      <button id="btn-defi-titre" class="secondaire" hidden data-t="accueilDefiJouer"></button>
+    </section>
+    <section id="accueil-progres" class="accueil-carte" aria-labelledby="accueil-progres-t" hidden>
+      <h2 id="accueil-progres-t" data-t="progresTitre"></h2>
+      <h3 data-t="progresObjectifs"></h3>
+      <div id="progres-objectifs" class="progres-liste"></div>
+      <h3 data-t="progresCollection"></h3>
+      <div id="progres-collection" class="progres-liste"></div>
+      <ul id="galerie" class="galerie" aria-label="Galerie" data-ta="galerieAria"></ul>
+    </section>
+    <div class="ligne accueil-acces">
+      <button id="btn-reglages-titre" class="secondaire" data-t="reglages"></button>
+      <button id="btn-aide-titre" class="secondaire" data-t="accueilAide"></button>
+      <button id="btn-journal-titre" class="secondaire" hidden data-t="accueilJournal"></button>
+      <button id="btn-stats-titre" class="secondaire" hidden data-t="accueilStats"></button>
+      <button id="btn-credits" class="secondaire" data-t="credits"></button>
+    </div>
+    <section class="accueil-carte accueil-astuce" aria-labelledby="accueil-astuce-t">
+      <h2 id="accueil-astuce-t" data-t="astuceTitre"></h2>
+      <p id="accueil-astuce"></p>
+    </section>
+    <section class="accueil-carte" aria-labelledby="accueil-nouv-t">
+      <h2 id="accueil-nouv-t" data-t="accueilNouvTitre"></h2>
+      <ul id="accueil-nouv" class="accueil-nouv"></ul>
+      <details id="accueil-notes" class="accueil-notes"><summary data-t="accueilNotesTitre"></summary><div id="accueil-notes-corps"></div></details>
+      <button id="btn-nouv-tout" class="lien" data-t="accueilVoirTout"></button>
+    </section>
+  </section>
+
+  <!-- ECR-02 Jeu -->
+  <section id="ecr-jeu" class="ecran" hidden>
+    <header class="compteur">
+      <div><strong id="nb-patates">0</strong> <span data-t="patates"></span></div>
+      <div class="pps"><span id="nb-pps">0</span><span data-t="parSec"></span></div>
+      <button id="btn-reglages" class="icone" aria-label="Réglages" data-ta="reglages">⚙</button>
+    </header>
+    <div class="bandeau"><span id="titre-ferme" class="titre-ferme" hidden></span><button id="saison" class="saison-btn" type="button"></button><span id="prochain"></span><span id="festin" hidden data-t="festin"></span><span id="culture" hidden></span><span id="defi" hidden></span><button id="evt" class="evt" hidden></button><button id="btn-fete" class="evt" hidden></button><span id="fete" hidden></span></div>
+    <div class="scene">
+      <canvas id="champ" aria-label="Patator, touche-la pour récolter" data-ta="ariaChamp"></canvas>
+      <div id="bulle" class="bulle" hidden></div>
+      <button id="btn-recolter" class="recolter" data-t="recolter"></button>
+      <button id="btn-nuit" class="btn-nuit" hidden data-t="nuitLancer"></button>
+      <button id="btn-rpg" class="btn-rpg" hidden></button>
+      <button id="btn-village" class="btn-village" hidden data-t="villageLancer"></button>
+      <div class="mj-boutons">
+        <button id="btn-planter" class="btn-planter" hidden data-ta="mjLancer">🌱</button>
+        <button id="btn-eclair" class="btn-planter" hidden data-ta="eclairLancer">🧺</button>
+        <button id="btn-mildiou" class="btn-planter" hidden data-ta="mildiouLancer">🍂</button>
+        <button id="btn-croisement" class="btn-planter" hidden data-ta="croisLancer">🌼</button>
+        <button id="btn-marche" class="btn-planter" hidden data-ta="marcheLancer">⚖️</button>
+        <button id="btn-defis" class="btn-planter" hidden data-ta="defis">🏁</button>
+        <button id="btn-puree" class="btn-planter" hidden data-ta="puree">🥣</button>
+        <button id="btn-mj06" class="btn-planter" hidden data-mj2="MJ-06" data-ta="mj06Lancer">🔍</button>
+        <button id="btn-mj07" class="btn-planter" hidden data-mj2="MJ-07" data-ta="mj07Lancer">🃏</button>
+        <button id="btn-mj08" class="btn-planter" hidden data-mj2="MJ-08" data-ta="mj08Lancer">🎯</button>
+        <button id="btn-quo" class="btn-planter" hidden data-ta="quoLancer">📅</button>
+        <button id="btn-deco" class="btn-planter" hidden data-ta="decoOuvrir">🎀</button>
+        <button id="btn-auto" class="btn-planter" hidden data-ta="autoOuvrir">🤖</button>
+        <button id="btn-mj-plus" class="btn-planter btn-mj-plus" type="button" hidden aria-expanded="false"></button>
+      </div>
+      <button id="btn-gaston" class="btn-gaston" hidden data-t="attraperGaston"></button>
+      <p id="combo" class="combo" hidden></p>
+      <button id="compagnon" class="compagnon" type="button" hidden data-ta="cmpAria"></button>
+    </div>
+    <nav class="onglets" role="tablist" aria-label="Menus" data-ta="ariaMenus">
+      <button role="tab" aria-controls="panneau" data-onglet="achats" data-t="ongletAchats" aria-selected="true"></button>
+      <button role="tab" aria-controls="panneau" data-onglet="ameliorations" data-t="ongletAmeliorations"></button>
+      <button role="tab" aria-controls="panneau" data-onglet="succes" data-t="ongletSucces"></button>
+    </nav>
+    <div id="qte" class="qte">
+      <button data-qte="1" aria-pressed="true">×1</button>
+      <button data-qte="10" aria-pressed="false">×10</button>
+      <button data-qte="max" aria-pressed="false">×max</button>
+    </div>
+    <div id="panneau" role="tabpanel"><ul id="liste" class="liste"></ul></div>
+  </section>
+
+  <!-- ECR-05 Nuit (défense de tours) -->
+  <section id="ecr-nuit" class="ecran nuit" hidden>
+    <header class="compteur">
+      <div><strong id="nuit-patates">0</strong> <span data-t="patates"></span></div>
+      <div id="nuit-titre" class="pps"></div>
+    </header>
+    <div class="nuit-scene">
+      <canvas id="nuit-canvas" aria-label="Champ de nuit" data-ta="ariaNuit"></canvas>
+      <!-- T259 bannière des nuits-événements (CSS, dans l'esprit de ui/banniere-nuit.png) -->
+      <div id="nuit-banniere" class="nuit-banniere" role="status" hidden><strong id="nuit-banniere-titre"></strong><span id="nuit-banniere-desc"></span></div>
+    </div>
+    <div id="nuit-panneau" class="nuit-panneau" aria-live="polite"></div>
+  </section>
+
+  <!-- ECR-03 Réglages -->
+  <dialog id="dlg-reglages">
+    <h2 data-t="reglages"></h2>
+    <fieldset class="r-groupe"><legend data-t="rgSon"></legend>
+    <label><input type="checkbox" id="r-son"> <span data-t="son"></span></label>
+    <label><input type="checkbox" id="r-musique"> <span data-t="musique"></span></label>
+    <label class="r-curseur"><span data-t="volSon"></span><input type="range" id="r-vol-son" min="0" max="100" step="5"></label>
+    <label class="r-curseur"><span data-t="volMusique"></span><input type="range" id="r-vol-musique" min="0" max="100" step="5"></label>
+    </fieldset>
+    <fieldset class="r-groupe"><legend data-t="rgAffichage"></legend>
+    <label><input type="checkbox" id="r-anim"> <span data-t="animReduites"></span></label>
+    <label><input type="checkbox" id="r-raccourcis"> <span data-t="raccourcisOption"></span></label>
+    <label class="r-curseur"><span data-t="secousse"></span><input type="range" id="r-secousse" min="0" max="100" step="10"></label>
+    <label><span data-t="tailleTexte"></span>
+      <select id="r-texte"><option value="1" data-t="texteNormal"></option><option value="1.15" data-t="texteGrand"></option><option value="1.3" data-t="texteTresGrand"></option></select>
+    </label>
+    <label><input type="checkbox" id="r-contraste"> <span data-t="hautContraste"></span></label>
+    <label><input type="checkbox" id="r-daltonien"> <span data-t="daltonien"></span></label>
+    <label><span data-t="langue"></span>
+      <select id="r-langue"><option value="fr">Français</option><option value="en">English</option></select>
+    </label>
+    </fieldset>
+    <fieldset class="r-groupe"><legend data-t="rgSauvegarde"></legend>
+    <textarea id="r-code" rows="3" spellcheck="false" aria-label="Code de sauvegarde" data-ta="ariaCode"></textarea>
+    <div class="ligne">
+      <button id="r-exporter" data-t="exporter"></button>
+      <button id="r-importer" data-t="importer"></button>
+    </div>
+    <div class="ligne">
+      <button id="r-telecharger" class="secondaire" data-t="telecharger"></button>
+      <button id="r-fichier" class="secondaire" data-t="chargerFichier"></button>
+      <input type="file" id="r-fichier-choix" accept=".txt,text/plain" hidden>
+    </div>
+    <p id="r-msg" class="msg"></p>
+    </fieldset>
+    <fieldset class="r-groupe"><legend data-t="rgPlus"></legend>
+    <div class="ligne">
+    <button id="r-aide" class="secondaire" data-t="aideTitre"></button>
+    <button id="r-stats" class="secondaire" data-t="statistiques"></button>
+    <button id="r-journal" class="secondaire" data-t="journal"></button>
+    </div>
+    </fieldset>
+    <button class="fermer" data-t="fermer"></button>
+    <hr class="r-sep">
+    <button id="r-effacer" class="danger" data-t="effacer"></button>
+  </dialog>
+
+  <!-- ECR-04 Bon retour -->
+  <dialog id="dlg-retour">
+    <h2 data-t="bonRetour"></h2>
+    <p><span data-t="pendantAbsence"></span> <strong id="gain-retour"></strong> <span data-t="patates"></span>.</p>
+    <ul id="retour-sugg" class="retour-sugg"></ul>
+    <button class="fermer gros" data-t="fermer"></button>
+  </dialog>
+
+  <!-- MJ-01 Planter et arroser -->
+  <dialog id="dlg-mj">
+    <h2 data-t="mjTitre"></h2>
+    <div id="mj-piste" class="mj-piste"><div class="mj-ligne"></div></div>
+    <p id="mj-retour" class="mj-retour" aria-live="polite"></p>
+    <button id="mj-arroser" class="gros" data-t="mjArroser"></button>
+    <button id="mj-fermer" class="fermer gros" data-t="fermer" hidden></button>
+  </dialog>
+
+  <!-- ECR-09 Croisement de variétés -->
+  <dialog id="dlg-croisement">
+    <h2 data-t="croisTitre"></h2>
+    <div id="crois-scene" class="crois-scene">
+      <div class="crois-slot" id="crois-a"></div><span class="crois-x">×</span><div class="crois-slot" id="crois-b"></div>
+    </div>
+    <p data-t="croisConsigne" class="crois-consigne"></p>
+    <div id="crois-bases" class="crois-bases"></div>
+    <div id="crois-gen2" hidden><p data-t="croisGen2" class="crois-consigne"></p><div id="crois-parents2" class="crois-bases"></div></div>
+    <button id="crois-go" class="gros crois-go" data-t="croiser"></button>
+    <p id="crois-retour" class="mj-retour" aria-live="polite"></p>
+    <p id="crois-bonus" class="msg"></p>
+    <ul id="crois-hybrides" class="crois-hybrides"></ul>
+    <button class="btn-album gros" data-t="albumLancer"></button>
+    <button class="fermer gros" data-t="fermer"></button>
+  </dialog>
+
+  <!-- ECR-10 Marché aux enchères -->
+  <dialog id="dlg-marche">
+    <h2 data-t="marcheTitre"></h2>
+    <p id="marche-info" class="champ-info"></p>
+    <div id="marche-tas" class="marche-tas" role="img"></div>
+    <div class="marche-reglage">
+      <button id="marche-moins" class="marche-pas" data-ta="marcheMoins">−</button>
+      <input id="marche-curseur" type="range" step="1" data-ta="marcheEstimation">
+      <button id="marche-plus" class="marche-pas" data-ta="marchePlus">+</button>
+      <output id="marche-val" for="marche-curseur" class="marche-val"></output>
+    </div>
+    <button id="marche-ok" class="gros" data-t="marcheEncherir"></button>
+    <p id="marche-retour" class="mj-retour" aria-live="polite"></p>
+    <button id="marche-fermer" class="fermer gros" data-t="fermer" hidden></button>
+  </dialog>
+
+  <!-- ECR-12 Le village : PNJ et quêtes -->
+  <dialog id="dlg-village">
+    <h2 data-t="villageTitre"></h2>
+    <ul id="village-liste" class="liste village-liste"></ul>
+    <button id="btn-garde-robe" class="gros" data-t="gardeRobeLancer" hidden></button>
+    <button class="btn-album gros" data-t="albumLancer"></button>
+    <button class="fermer gros" data-t="fermer"></button>
+  </dialog>
+
+  <!-- ECR-11 Garde-robe : équipement visible -->
+  <dialog id="dlg-garde-robe">
+    <h2 data-t="gardeRobeTitre"></h2>
+    <div id="gr-scene" class="gr-scene"><canvas id="gr-apercu" width="128" height="128"></canvas></div>
+    <p data-t="gardeRobeConsigne" class="crois-consigne"></p>
+    <ul id="gr-liste" class="gr-liste"></ul>
+    <p id="gr-bonus" class="msg"></p>
+    <button class="fermer gros" data-t="fermer"></button>
+  </dialog>
+
+  <!-- ECR-13 Album des variétés -->
+  <dialog id="dlg-album">
+    <h2 data-t="albumTitre"></h2>
+    <p id="album-total" class="msg"></p>
+    <p data-t="albumAide" class="crois-consigne"></p>
+    <div id="album-pages"></div>
+    <button class="btn-bestiaire" data-t="bestiaireOuvrir"></button>
+    <button class="fermer gros" data-t="fermer"></button>
+  </dialog>
+
+  <!-- ECR-08 Fermier (RPG) -->
+  <dialog id="dlg-rpg">
+    <h2 data-t="rpgTitre"></h2>
+    <p id="rpg-niveau" class="rpg-niveau"></p>
+    <progress id="rpg-xp" class="rpg-xp" max="1" value="0"></progress>
+    <p id="rpg-xp-txt" class="rpg-xp-txt"></p>
+    <p id="rpg-points" class="msg"></p>
+    <ul id="rpg-talents" class="liste"></ul>
+    <h3 data-t="cliTitre"></h3>
+    <p id="cli-aide"></p>
+    <ul id="cli-liste" class="liste"></ul>
+    <h3 data-t="maiTitre"></h3>
+    <p data-t="maiAide"></p>
+    <p id="mai-points" class="msg"></p>
+    <ul id="mai-liste" class="liste"></ul>
+    <button id="mai-respec"></button>
+    <button class="fermer gros" data-t="fermer"></button>
+  </dialog>
+
+  <!-- ECR-06 Récolte éclair / ECR-07 Mildiou -->
+  <dialog id="dlg-champ">
+    <h2 id="champ-titre"></h2>
+    <p id="champ-info" class="champ-info"></p>
+    <div id="champ-grille" class="champ-grille"></div>
+    <p id="champ-retour" class="mj-retour" aria-live="polite"></p>
+    <button id="champ-fermer" class="fermer gros" data-t="fermer" hidden></button>
+  </dialog>
+
+  <!-- T257 Statistiques -->
+  <dialog id="dlg-puree">
+    <h2 data-t="puree"></h2>
+    <p data-t="pureeAide"></p>
+    <p id="puree-stock" class="puree-gros"></p>
+    <p id="puree-cours"></p>
+    <div class="puree-actions"><button id="puree-vendre10"></button><button id="puree-tout" data-t="pureeToutVendre"></button></div>
+    <h3 data-t="contratTitre"></h3>
+    <p id="contrat-texte"></p>
+    <p id="contrat-recompense"></p>
+    <button id="contrat-livrer" data-t="contratLivrer"></button>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-defis">
+    <h2 data-t="defis"></h2>
+    <p data-t="defisAide"></p>
+    <ul id="defis-liste" class="liste"></ul>
+    <h3 data-t="classementTitre"></h3>
+    <ol id="classement" class="classement"></ol>
+    <h3 data-t="rushClassementTitre"></h3>
+    <ol id="rush-classement" class="classement"></ol>
+    <p id="rush-recompenses" class="msg"></p>
+    <button id="btn-titres" data-t="titresOuvrir"></button>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-journal">
+    <h2 data-t="journal"></h2>
+    <label class="auto-ligne"><span data-t="journalFiltre"></span> <select id="journal-filtre"></select></label>
+    <ul id="journal-liste" class="journal-liste"></ul>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-auto">
+    <h2 data-t="autoTitre"></h2>
+    <p data-t="autoAide"></p>
+    <form id="auto-form" class="auto-form">
+      <label class="auto-ligne"><input type="checkbox" name="producteurs"> <span data-t="autoProducteurs"></span></label>
+      <label class="auto-ligne"><span data-t="autoPriorite"></span> <select name="priorite"></select></label>
+      <label class="auto-ligne"><span data-t="autoReserve"></span> <select name="reserve"></select></label>
+      <label class="auto-ligne"><span data-t="autoPlafond"></span> <select name="plafond"></select></label>
+      <label class="auto-ligne"><input type="checkbox" name="ameliorations"> <span data-t="autoAmeliorations"></span></label>
+    </form>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-deco">
+    <h2 data-t="decoTitre"></h2>
+    <p data-t="decoAide"></p>
+    <div id="deco-liste" class="deco-liste"></div>
+    <h3 data-t="decoAVenir"></h3>
+    <ul id="deco-verrou" class="liste"></ul>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-voie">
+    <h2 data-t="voieTitre"></h2>
+    <p id="voie-confirmer"></p>
+    <h3 data-t="modsTitre"></h3>
+    <p data-t="modsAide"></p>
+    <div id="voie-mods" class="voie-mods"></div>
+    <p id="mods-bonus" class="msg"></p>
+    <p data-t="voieAide"></p>
+    <div id="voie-choix" class="voie-choix"></div>
+    <button class="fermer" data-t="annuler"></button>
+  </dialog>
+  <dialog id="dlg-terroir">
+    <h2 data-t="terroirTitre"></h2>
+    <p data-t="terroirAide"></p>
+    <p id="terroir-etat" class="msg"></p>
+    <button id="terroir-fonder" class="gros"></button>
+    <ul id="terroir-bonus" class="terroir-bonus"></ul>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-bestiaire">
+    <h2 data-t="bestiaireTitre"></h2>
+    <p data-t="bestiaireAide"></p>
+    <p id="bestiaire-bonus" class="msg"></p>
+    <ul id="bestiaire-liste" class="bestiaire-liste"></ul>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-titres">
+    <h2 data-t="titresTitre"></h2>
+    <p data-t="titresAide"></p>
+    <ul id="titres-liste" class="titres-liste"></ul>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-mj2">
+    <h2 id="mj2-titre"></h2>
+    <p id="mj2-consigne"></p>
+    <div id="mj2-zone" class="mj2-zone"></div>
+    <p id="mj2-retour" class="mj-retour" aria-live="polite"></p>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-quo">
+    <h2 data-t="quoTitre"></h2>
+    <p data-t="quoAide"></p>
+    <ul id="quo-liste" class="titres-liste"></ul>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-confirmer">
+    <p id="confirmer-texte"></p>
+    <div class="puree-actions"><button id="confirmer-oui" data-t="confirmerOui"></button><button class="fermer secondaire" data-t="annuler"></button></div>
+  </dialog>
+  <dialog id="dlg-aide">
+    <h2 data-t="aideTitre"></h2>
+    <input id="aide-recherche" class="aide-recherche" type="search" data-ta="aideRecherche" autocomplete="off">
+    <p id="aide-aucun" class="msg" data-t="aideAucun" hidden></p>
+    <div id="aide-liste" class="aide-liste"></div>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+  <dialog id="dlg-stats">
+    <h2 data-t="statistiques"></h2>
+    <h3 data-t="grapheProduction"></h3>
+    <canvas id="stats-courbe" class="graphe" role="img"></canvas>
+    <h3 data-t="graphePrestiges"></h3>
+    <canvas id="stats-prestiges" class="graphe" role="img"></canvas>
+    <p id="stats-resume" class="sr-only"></p>
+    <dl id="stats-liste" class="stats-liste"></dl>
+    <button id="btn-carte-stats" class="secondaire" data-t="carteOuvrir"></button>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+
+  <dialog id="dlg-credits">
+    <h2 data-t="credits"></h2>
+    <p data-t="creditsTexte"></p>
+    <p data-t="creditsIA"></p>
+    <button id="btn-fin-revoir" data-t="finRevoir" hidden></button>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+
+  <!-- T254 Fin de V1 (assets/FIN-V1.md) -->
+  <dialog id="dlg-fin" class="dlg-fin">
+    <img id="fin-image" class="fin-image" alt="" width="780" height="390">
+    <h2 data-t="finTitre"></h2>
+    <dl id="fin-stats" class="fin-stats"></dl>
+    <div id="fin-epilogue" class="fin-epilogue"></div>
+    <section id="fin-ngplus" hidden>
+      <h3 data-t="ngTitre"></h3>
+      <p data-t="ngAide"></p>
+      <ul id="fin-trophees" class="titres-liste"></ul>
+    </section>
+    <button id="btn-carte-fin" class="secondaire" data-t="carteOuvrir"></button>
+    <button class="fermer gros" data-t="finContinuer"></button>
+  </dialog>
+  <dialog id="dlg-carte">
+    <h2 data-t="carteTitreDlg"></h2>
+    <p data-t="carteAide"></p>
+    <canvas id="carte-apercu" class="carte-apercu" role="img" data-ta="carteAria"></canvas>
+    <button id="btn-carte-telecharger" data-t="carteTelecharger"></button>
+    <button class="fermer" data-t="fermer"></button>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
