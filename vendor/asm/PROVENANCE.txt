@@ -1,0 +1,14 @@
+Copie figée du standard ASM v1 et de son chargeur — NE PAS MODIFIER ici (source : /srv/app/staff/bibliotheque/sprites et /srv/app/apps/staff/outils).
+Date : 2026-12-01 08:29 CET, par l'agent « standard sprites » (tâche AS-5 de PLANNING-24H.md).
+asm-loader.ts testé contre MGE commit acae486 (banc /srv/app/staff/bibliotheque/sprites/banc-mge : 22 tests, outils : 17 tests).
+mge.ts pointe vers ../mge/engine/runtime (vendor MGE de Patator, MG-3) : à ce chemin doivent exister Animation, FixedLoop, direction8.
+Outils (node, sans dépendance) : outils/asm-valider.mjs, outils/asm-convertir.mjs (schéma lu dans ../asm-v1.schema.json).
+À recopier au gel (jeudi 3/12 20 h) si la source a bougé ; empreintes SHA-256 :
+d079ba5d6775d3a62f6f96a04997075e4c9d84fed60e42c94ed8f035784c0248  ./asm-loader.ts
+44d3761a2d39986095cc19dde568213806569e576b70a9a7b8f9fe9d9e331dfa  ./asm-v1.schema.json
+667220c61652d7cd2d21b2bdbdd5656814524702770010d16029c13f8e06f2dd  ./mge.ts
+2e016113dfaa2761cb43ed937110f41ada55ce641749fe6e381d4b8b91cf59e2  ./outils/asm-commun.mjs
+f7e99da91fa70f093d48357975dfe01a4f15e5ba290243c54db4f4ba39e89711  ./outils/asm-convertir.mjs
+eeff2876486798d91511c6f86057cec6474c713e489d0884aefbff1f5fa0e780  ./outils/asm-valider.mjs
+4ecc8af1d656069769f30e17fbca37665501b74c6a32e9cc199c772c48e5be04  ./README.md
+246df8a388c0a3d6ce1ee35041fa7e6295f547a6fd9099ca167e687a7dd2513c  ./STANDARD-ASM.md

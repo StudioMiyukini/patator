@@ -1,0 +1,53 @@
+[
+  {
+    "id": "PNJ-01",
+    "fr": {
+      "nom": "Rosalie la fermière",
+      "role": "Quêtes de la ferme",
+      "bonjour": "Ah, te voilà ! Il y a toujours à faire au potager."
+    },
+    "en": {
+      "nom": "Rosalie the farmer",
+      "role": "Farm quests",
+      "bonjour": "Ah, there you are! There’s always work in the garden."
+    },
+    "condition": {
+      "cle": "rosalie"
+    },
+    "recompense": null
+  },
+  {
+    "id": "PNJ-02",
+    "fr": {
+      "nom": "Maître Bartholomé",
+      "role": "Marchand",
+      "bonjour": "Bienvenue, l’ami ! Tout se vend, tout s’achète."
+    },
+    "en": {
+      "nom": "Master Bartholomew",
+      "role": "Merchant",
+      "bonjour": "Welcome, friend! Everything is for sale."
+    },
+    "condition": {
+      "cle": "bartholome"
+    },
+    "recompense": null
+  },
+  {
+    "id": "PNJ-03",
+    "fr": {
+      "nom": "Vieux Tubercule",
+      "role": "Sage du potager",
+      "bonjour": "Hmm… Assieds-toi, jeune pousse."
+    },
+    "en": {
+      "nom": "Old Tuber",
+      "role": "Garden sage",
+      "bonjour": "Hmm… Sit down, young sprout."
+    },
+    "condition": {
+      "cle": "vieux-tubercule"
+    },
+    "recompense": null
+  }
+]

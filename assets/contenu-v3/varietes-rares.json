@@ -1,0 +1,242 @@
+[
+  {
+    "id": "RARE-01",
+    "fr": {
+      "nom": "Ciel de terre",
+      "description": "Une peau sombre constellée de points clairs."
+    },
+    "en": {
+      "nom": "Starlit Soil",
+      "description": "Dark skin dotted with tiny stars."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-01.png"
+    }
+  },
+  {
+    "id": "RARE-02",
+    "fr": {
+      "nom": "Cœur rosé",
+      "description": "Un tubercule rose en forme de cœur."
+    },
+    "en": {
+      "nom": "Pink Heart",
+      "description": "A pink, heart-shaped tuber."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-02.png"
+    }
+  },
+  {
+    "id": "RARE-03",
+    "fr": {
+      "nom": "Givre bleu",
+      "description": "Une longue patate bleue aux reflets givrés."
+    },
+    "en": {
+      "nom": "Blue Frost",
+      "description": "A long blue potato with a frosty sheen."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-03.png"
+    }
+  },
+  {
+    "id": "RARE-04",
+    "fr": {
+      "nom": "Tigrée rousse",
+      "description": "Des rayures brunes sur une peau orange."
+    },
+    "en": {
+      "nom": "Ginger Stripe",
+      "description": "Brown stripes on orange skin."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-04.png"
+    }
+  },
+  {
+    "id": "RARE-05",
+    "fr": {
+      "nom": "Lune dorée",
+      "description": "Un croissant jaune piqué de petits yeux."
+    },
+    "en": {
+      "nom": "Golden Moon",
+      "description": "A golden crescent dotted with tiny eyes."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-05.png"
+    }
+  },
+  {
+    "id": "RARE-06",
+    "fr": {
+      "nom": "Violette perlée",
+      "description": "Des bosses claires bordées de violet."
+    },
+    "en": {
+      "nom": "Pearled Violet",
+      "description": "Pale bumps edged in purple."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-06.png"
+    }
+  },
+  {
+    "id": "RARE-07",
+    "fr": {
+      "nom": "Opaline",
+      "description": "Une rondeur aux reflets pastel."
+    },
+    "en": {
+      "nom": "Opaline",
+      "description": "A round tuber with pastel highlights."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-07.png"
+    }
+  },
+  {
+    "id": "RARE-08",
+    "fr": {
+      "nom": "Spirale verte",
+      "description": "Un tourbillon vert au creux de la peau."
+    },
+    "en": {
+      "nom": "Green Spiral",
+      "description": "A green swirl in the skin."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-08.png"
+    }
+  },
+  {
+    "id": "RARE-09",
+    "fr": {
+      "nom": "Fourche rousse",
+      "description": "Deux pointes rouges partagent la même peau."
+    },
+    "en": {
+      "nom": "Russet Fork",
+      "description": "Two rusty-red tips share one skin."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-09.png"
+    }
+  },
+  {
+    "id": "RARE-10",
+    "fr": {
+      "nom": "Carré indigo",
+      "description": "Une patate carrée d’un indigo profond."
+    },
+    "en": {
+      "nom": "Indigo Square",
+      "description": "A square potato in deep indigo."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-10.png"
+    }
+  },
+  {
+    "id": "RARE-11",
+    "fr": {
+      "nom": "Ivoire mouchetée",
+      "description": "Des taches mauves sur une peau ivoire."
+    },
+    "en": {
+      "nom": "Speckled Ivory",
+      "description": "Mauve speckles on ivory skin."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-11.png"
+    }
+  },
+  {
+    "id": "RARE-12",
+    "fr": {
+      "nom": "Losange émeraude",
+      "description": "Un tubercule anguleux aux reflets verts."
+    },
+    "en": {
+      "nom": "Emerald Diamond",
+      "description": "An angular tuber with green highlights."
+    },
+    "condition": {
+      "sources": [
+        "marche",
+        "quetes"
+      ]
+    },
+    "recompense": {
+      "sprite": "sprites/varietes/rare-12.png"
+    }
+  }
+]

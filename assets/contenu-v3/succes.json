@@ -1,0 +1,337 @@
+[
+  {
+    "id": "SUC-07",
+    "fr": {
+      "nom": "Les mains dans la terre",
+      "description": "Clique 1 000 fois."
+    },
+    "en": {
+      "nom": "Hands in the soil",
+      "description": "Click 1,000 times."
+    },
+    "condition": {
+      "mesure": "clics",
+      "cible": 1000
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-08",
+    "fr": {
+      "nom": "Une pluie de patates",
+      "description": "Cumule 10 millions de patates."
+    },
+    "en": {
+      "nom": "Potato downpour",
+      "description": "Earn 10 million potatoes."
+    },
+    "condition": {
+      "mesure": "cumul",
+      "cible": 10000000
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-09",
+    "fr": {
+      "nom": "Rayon de soleil",
+      "description": "Achève un cycle de saisons."
+    },
+    "en": {
+      "nom": "A spot of sunshine",
+      "description": "Complete one season cycle."
+    },
+    "condition": {
+      "mesure": "saisons",
+      "cible": 1
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-10",
+    "fr": {
+      "nom": "Sous verre",
+      "description": "Possède ta première serre."
+    },
+    "en": {
+      "nom": "Under glass",
+      "description": "Own your first greenhouse."
+    },
+    "condition": {
+      "mesure": "OBJ-04",
+      "cible": 1
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-11",
+    "fr": {
+      "nom": "Rangées bien droites",
+      "description": "Possède 10 Arrosoirs rafistolés."
+    },
+    "en": {
+      "nom": "Neat rows",
+      "description": "Own 10 Patched Watering Cans."
+    },
+    "condition": {
+      "mesure": "OBJ-01",
+      "cible": 10
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-12",
+    "fr": {
+      "nom": "Heure de pointe",
+      "description": "Possède 5 Tonton Râteau."
+    },
+    "en": {
+      "nom": "Rush hour",
+      "description": "Own 5 Uncle Rakes."
+    },
+    "condition": {
+      "mesure": "OBJ-02",
+      "cible": 5
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-13",
+    "fr": {
+      "nom": "Le champ mécanique",
+      "description": "Possède un Tracteur-Pomme."
+    },
+    "en": {
+      "nom": "Mechanical field",
+      "description": "Own an Apple Tractor."
+    },
+    "condition": {
+      "mesure": "OBJ-03",
+      "cible": 1
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-14",
+    "fr": {
+      "nom": "Premier tour de garde",
+      "description": "Remporte une nuit."
+    },
+    "en": {
+      "nom": "First watch",
+      "description": "Win one night."
+    },
+    "condition": {
+      "mesure": "nuits",
+      "cible": 1
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-15",
+    "fr": {
+      "nom": "Cinq nuits au potager",
+      "description": "Remporte 5 nuits."
+    },
+    "en": {
+      "nom": "Five nights in the garden",
+      "description": "Win 5 nights."
+    },
+    "condition": {
+      "mesure": "nuits",
+      "cible": 5
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-16",
+    "fr": {
+      "nom": "Pas vu, bien compté",
+      "description": "Termine une partie au marché."
+    },
+    "en": {
+      "nom": "Eyes on the lots",
+      "description": "Finish one market game."
+    },
+    "condition": {
+      "mesure": "marches",
+      "cible": 1
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-17",
+    "fr": {
+      "nom": "Habitué du marché",
+      "description": "Termine 10 parties au marché."
+    },
+    "en": {
+      "nom": "Market regular",
+      "description": "Finish 10 market games."
+    },
+    "condition": {
+      "mesure": "marches",
+      "cible": 10
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-18",
+    "fr": {
+      "nom": "Album en herbe",
+      "description": "Découvre 3 variétés."
+    },
+    "en": {
+      "nom": "Budding collector",
+      "description": "Discover 3 varieties."
+    },
+    "condition": {
+      "mesure": "varietes",
+      "cible": 3
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-19",
+    "fr": {
+      "nom": "Panier de couleurs",
+      "description": "Découvre 8 variétés."
+    },
+    "en": {
+      "nom": "Basket of colours",
+      "description": "Discover 8 varieties."
+    },
+    "condition": {
+      "mesure": "varietes",
+      "cible": 8
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-20",
+    "fr": {
+      "nom": "Garde-robe ouverte",
+      "description": "Débloque un équipement."
+    },
+    "en": {
+      "nom": "Wardrobe open",
+      "description": "Unlock one piece of gear."
+    },
+    "condition": {
+      "mesure": "equipementsDebloques",
+      "cible": 1
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-21",
+    "fr": {
+      "nom": "Coup de main",
+      "description": "Rends 5 quêtes."
+    },
+    "en": {
+      "nom": "A helping hand",
+      "description": "Turn in 5 quests."
+    },
+    "condition": {
+      "mesure": "quetesRendues",
+      "cible": 5
+    },
+    "recompense": null
+  },
+  {
+    "id": "SUC-22",
+    "fr": {
+      "nom": "La couronne tombe",
+      "description": "Terrasse le Mildiou-roi."
+    },
+    "en": {
+      "nom": "The crown falls",
+      "description": "Defeat the Blight King."
+    },
+    "condition": {
+      "mesure": "bossTues",
+      "cible": 1,
+      "cache": true
+    },
+    "recompense": {
+      "icone": "ui/succes-rare-01.png"
+    }
+  },
+  {
+    "id": "SUC-23",
+    "fr": {
+      "nom": "Album des raretés",
+      "description": "Découvre les 12 variétés rares."
+    },
+    "en": {
+      "nom": "Rare album",
+      "description": "Discover all 12 rare varieties."
+    },
+    "condition": {
+      "mesure": "varietesRares",
+      "cible": 12,
+      "cache": true
+    },
+    "recompense": {
+      "icone": "ui/succes-rare-02.png"
+    }
+  },
+  {
+    "id": "SUC-24",
+    "fr": {
+      "nom": "Garde-robe complète",
+      "description": "Débloque les 8 équipements."
+    },
+    "en": {
+      "nom": "Full wardrobe",
+      "description": "Unlock all 8 pieces of gear."
+    },
+    "condition": {
+      "mesure": "equipementsDebloques",
+      "cible": 8,
+      "cache": true
+    },
+    "recompense": {
+      "icone": "ui/succes-rare-03.png"
+    }
+  },
+  {
+    "id": "SUC-25",
+    "fr": {
+      "nom": "Trésor du terroir",
+      "description": "Atteins ton troisième prestige."
+    },
+    "en": {
+      "nom": "Treasure of the fields",
+      "description": "Reach your third prestige."
+    },
+    "condition": {
+      "mesure": "prestige",
+      "cible": 3,
+      "cache": true
+    },
+    "recompense": {
+      "icone": "ui/succes-rare-04.png"
+    }
+  },
+  {
+    "id": "SUC-26",
+    "fr": {
+      "nom": "Le village te connaît",
+      "description": "Rends les 15 quêtes."
+    },
+    "en": {
+      "nom": "The village knows you",
+      "description": "Turn in all 15 quests."
+    },
+    "condition": {
+      "mesure": "quetesRendues",
+      "cible": 15,
+      "cache": true
+    },
+    "recompense": {
+      "icone": "ui/succes-rare-05.png"
+    }
+  }
+]

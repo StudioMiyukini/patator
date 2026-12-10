@@ -1,0 +1,516 @@
+[
+ {
+  "id": "SUC-27",
+  "fr": {
+   "nom": "Lune de sang",
+   "description": "Survis à la Nuit de la Lune rouge."
+  },
+  "en": {
+   "nom": "Blood moon",
+   "description": "Survive the Blood Moon Night."
+  },
+  "condition": {
+   "mesure": "nuits",
+   "cible": 7,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-01.png"
+  }
+ },
+ {
+  "id": "SUC-28",
+  "fr": {
+   "nom": "Ciel de plumes",
+   "description": "Survis à la Nuit des corbeaux."
+  },
+  "en": {
+   "nom": "Sky of feathers",
+   "description": "Survive the Night of the Crows."
+  },
+  "condition": {
+   "mesure": "nuits",
+   "cible": 4,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-02.png"
+  }
+ },
+ {
+  "id": "SUC-29",
+  "fr": {
+   "nom": "Chasseur de couronnes",
+   "description": "Vaincs 3 boss de nuit."
+  },
+  "en": {
+   "nom": "Crown hunter",
+   "description": "Defeat 3 night bosses."
+  },
+  "condition": {
+   "mesure": "bossTues",
+   "cible": 3,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-03.png"
+  }
+ },
+ {
+  "id": "SUC-30",
+  "fr": {
+   "nom": "Doigts d’acier",
+   "description": "Récolte 10 000 fois à la main."
+  },
+  "en": {
+   "nom": "Steel fingers",
+   "description": "Harvest 10,000 times by hand."
+  },
+  "condition": {
+   "mesure": "clics",
+   "cible": 10000,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-04.png"
+  }
+ },
+ {
+  "id": "SUC-31",
+  "fr": {
+   "nom": "Ami des vers",
+   "description": "Attrape Gaston 25 fois."
+  },
+  "en": {
+   "nom": "Friend of worms",
+   "description": "Catch Gaston 25 times."
+  },
+  "condition": {
+   "mesure": "gastons",
+   "cible": 25,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-05.png"
+  }
+ },
+ {
+  "id": "SUC-32",
+  "fr": {
+   "nom": "Fermier aguerri",
+   "description": "Atteins le niveau 25."
+  },
+  "en": {
+   "nom": "Seasoned farmer",
+   "description": "Reach level 25."
+  },
+  "condition": {
+   "mesure": "niveau",
+   "cible": 25,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-01.png"
+  }
+ },
+ {
+  "id": "SUC-33",
+  "fr": {
+   "nom": "Album complet",
+   "description": "Remplis les 24 cases de l’album."
+  },
+  "en": {
+   "nom": "Full album",
+   "description": "Fill all 24 album slots."
+  },
+  "condition": {
+   "mesure": "album",
+   "cible": 24,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-02.png"
+  }
+ },
+ {
+  "id": "SUC-34",
+  "fr": {
+   "nom": "Milliard de patates",
+   "description": "Récolte un milliard de patates en une saison."
+  },
+  "en": {
+   "nom": "A billion potatoes",
+   "description": "Harvest a billion potatoes in one season."
+  },
+  "condition": {
+   "mesure": "cumul",
+   "cible": 1000000000,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-03.png"
+  }
+ },
+ {
+  "id": "SUC-35",
+  "fr": {
+   "nom": "Gardien des dix nuits",
+   "description": "Gagne 10 nuits de défense."
+  },
+  "en": {
+   "nom": "Keeper of ten nights",
+   "description": "Win 10 defense nights."
+  },
+  "condition": {
+   "mesure": "nuits",
+   "cible": 10,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-04.png"
+  }
+ },
+ {
+  "id": "SUC-36",
+  "fr": {
+   "nom": "Épilogue",
+   "description": "Rends les 21 quêtes du village."
+  },
+  "en": {
+   "nom": "Epilogue",
+   "description": "Turn in all 21 village quests."
+  },
+  "condition": {
+   "mesure": "quetesRendues",
+   "cible": 21,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-05.png"
+  }
+ },
+ {
+  "id": "SUC-37",
+  "fr": {
+   "nom": "Retour à la terre",
+   "description": "Fonde ton premier terroir."
+  },
+  "en": {
+   "nom": "Back to the soil",
+   "description": "Found your first terroir."
+  },
+  "condition": {
+   "mesure": "terroirs",
+   "cible": 1
+  },
+  "recompense": null
+ },
+ {
+  "id": "SUC-38",
+  "fr": {
+   "nom": "Terroir de caractère",
+   "description": "Fonde 3 terroirs."
+  },
+  "en": {
+   "nom": "Terroir with character",
+   "description": "Found 3 terroirs."
+  },
+  "condition": {
+   "mesure": "terroirs",
+   "cible": 3
+  },
+  "recompense": null
+ },
+ {
+  "id": "SUC-39",
+  "fr": {
+   "nom": "Grand cru",
+   "description": "Porte les 5 bonus de terroir au niveau 3."
+  },
+  "en": {
+   "nom": "Grand cru",
+   "description": "Raise all 5 terroir bonuses to level 3."
+  },
+  "condition": {
+   "mesure": "niveauxTerroir",
+   "cible": 15
+  },
+  "recompense": null
+ },
+ {
+  "id": "SUC-40",
+  "fr": {
+   "nom": "Appellation d'origine",
+   "description": "Fonde 10 terroirs."
+  },
+  "en": {
+   "nom": "Protected origin",
+   "description": "Found 10 terroirs."
+  },
+  "condition": {
+   "mesure": "terroirs",
+   "cible": 10,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-05.png"
+  }
+ },
+ {
+  "id": "SUC-41",
+  "fr": {
+   "nom": "Premier bal",
+   "description": "Célèbre une fête de saison."
+  },
+  "en": {
+   "nom": "First dance",
+   "description": "Celebrate a season festival."
+  },
+  "condition": {
+   "mesure": "fetes",
+   "cible": 1
+  },
+  "recompense": null
+ },
+ {
+  "id": "SUC-42",
+  "fr": {
+   "nom": "Tour des saisons",
+   "description": "Célèbre les 4 fêtes de saison."
+  },
+  "en": {
+   "nom": "Round of seasons",
+   "description": "Celebrate all 4 season festivals."
+  },
+  "condition": {
+   "mesure": "fetesDiverses",
+   "cible": 4
+  },
+  "recompense": null
+ },
+ {
+  "id": "SUC-43",
+  "fr": {
+   "nom": "Pilier de fête",
+   "description": "Célèbre 25 fêtes."
+  },
+  "en": {
+   "nom": "Life of the party",
+   "description": "Celebrate 25 festivals."
+  },
+  "condition": {
+   "mesure": "fetes",
+   "cible": 25
+  },
+  "recompense": null
+ },
+ {
+  "id": "SUC-44",
+  "fr": {
+   "nom": "Fêtard invétéré",
+   "description": "Célèbre 100 fêtes."
+  },
+  "en": {
+   "nom": "Party animal",
+   "description": "Celebrate 100 festivals."
+  },
+  "condition": {
+   "mesure": "fetes",
+   "cible": 100,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-02.png"
+  }
+ },
+ {
+  "id": "SUC-45",
+  "fr": {
+   "nom": "Main verte",
+   "description": "Fais grandir Pépin jusqu'à son dernier stade."
+  },
+  "en": {
+   "nom": "Green thumb",
+   "description": "Grow Pip to its final stage."
+  },
+  "condition": {
+   "mesure": "pepin",
+   "cible": 3,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-01.png"
+  }
+ },
+ {
+  "id": "SUC-46",
+  "fr": {
+   "nom": "Doigts de fée",
+   "description": "Atteins une série de 25 clics."
+  },
+  "en": {
+   "nom": "Nimble fingers",
+   "description": "Reach a 25-click streak."
+  },
+  "condition": {
+   "mesure": "combo",
+   "cible": 25,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-02.png"
+  }
+ },
+ {
+  "id": "SUC-47",
+  "fr": {
+   "nom": "Pilote automatique",
+   "description": "Active l'achat automatique des producteurs et des améliorations."
+  },
+  "en": {
+   "nom": "Autopilot",
+   "description": "Turn on automatic buying of producers and upgrades."
+  },
+  "condition": {
+   "mesure": "autoComplet",
+   "cible": 1,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-03.png"
+  }
+ },
+ {
+  "id": "SUC-48",
+  "fr": {
+   "nom": "Ferme de carte postale",
+   "description": "Décore les 4 emplacements de la ferme."
+  },
+  "en": {
+   "nom": "Postcard farm",
+   "description": "Decorate all 4 spots of the farm."
+  },
+  "condition": {
+   "mesure": "decoPosee",
+   "cible": 4,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-04.png"
+  }
+ },
+ {
+  "id": "SUC-49",
+  "fr": {
+   "nom": "Goût du risque",
+   "description": "Replante avec au moins 3 modificateurs actifs."
+  },
+  "en": {
+   "nom": "Thrill seeker",
+   "description": "Replant with at least 3 modifiers on."
+  },
+  "condition": {
+   "mesure": "modsActifs",
+   "cible": 3,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-05.png"
+  }
+ },
+ {
+  "id": "SUC-50",
+  "fr": {
+   "nom": "Chroniqueur",
+   "description": "Remplis le journal de ferme de 50 moments."
+  },
+  "en": {
+   "nom": "Chronicler",
+   "description": "Fill the farm journal with 50 moments."
+  },
+  "condition": {
+   "mesure": "journal",
+   "cible": 50,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-01.png"
+  }
+ },
+ {
+  "id": "SUC-51",
+  "fr": {
+   "nom": "Semaine parfaite",
+   "description": "Abats les 3 boss d'un boss-rush de la semaine."
+  },
+  "en": {
+   "nom": "Perfect week",
+   "description": "Defeat all 3 bosses of a weekly boss rush."
+  },
+  "condition": {
+   "mesure": "rushSemaines",
+   "cible": 1,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-02.png"
+  }
+ },
+ {
+  "id": "SUC-52",
+  "fr": {
+   "nom": "Fournisseur officiel",
+   "description": "Livre 20 contrats de purée."
+  },
+  "en": {
+   "nom": "Official supplier",
+   "description": "Deliver 20 mash contracts."
+  },
+  "condition": {
+   "mesure": "contrats",
+   "cible": 20,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-03.png"
+  }
+ },
+ {
+  "id": "SUC-53",
+  "fr": {
+   "nom": "Trois chemins",
+   "description": "Replante au moins une fois dans chacune des 3 voies."
+  },
+  "en": {
+   "nom": "Three paths",
+   "description": "Replant at least once in each of the 3 paths."
+  },
+  "condition": {
+   "mesure": "voiesToutes",
+   "cible": 3,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-04.png"
+  }
+ },
+ {
+  "id": "SUC-54",
+  "fr": {
+   "nom": "Touche-à-tout",
+   "description": "Réussis chacun des 4 défis au moins une fois."
+  },
+  "en": {
+   "nom": "Jack of all trades",
+   "description": "Beat each of the 4 challenges at least once."
+  },
+  "condition": {
+   "mesure": "defisDivers",
+   "cible": 4,
+   "cache": true
+  },
+  "recompense": {
+   "icone": "ui/succes-rare-05.png"
+  }
+ }
+]

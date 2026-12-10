@@ -1,0 +1,13 @@
+node_modules/
+dist/
+gen/
+archives/
+captures/
+receipts/
+review-receipts/
+assets/revue/
+assets/captures/
+assets/t254-sources/
+*.log
+.env*
+assets/.*/
